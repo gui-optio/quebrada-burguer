@@ -2,101 +2,100 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fale Conosco - Quebrada Burguer</title>
     <link rel="stylesheet" href="contato.css">
+    <link href="../img/iconeqb3.png" rel="icon" type="image/png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="../js/contato.js" defer></script>
 </head>
-<link href="css./contato.css" rel="stylesheet" />
-<link href="../img/iconeqb3.png" rel="icon" type="image/x-con" />
 <body>
 
-<!-- HEADER -->
 <header>
     <div class="divHeader">
-        <img src="../img/logoqb.png" class="logo"/>
-    <nav>
-        <ul>
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../index.html">Lanches</a></li>
-        </ul>
-    </nav>
+        <img src="../img/logoqb.png" class="logo" alt="Logo Quebrada Burguer"/>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#lanches">Lanches</a></li>
+            </ul>
+        </nav>
     </div>
 </header>
 
-<!-- TÍTULO -->
 <section class="titulo">
     <h1>Fale Conosco 🍔</h1>
     <p>Entre em contato com a Quebrada Burguer</p>
 </section>
 
-<!-- CONTEÚDO PRINCIPAL -->
 <section class="container-contato">
 
-    <!-- FORMULÁRIO -->
     <div class="formulario">
-        <form>
-            <label>Nome:</label>
-            <input type="text" required>
+        <form novalidate>
+            <div class="campo">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" required>
+            </div>
 
-            <label>Email:</label>
-            <input type="email" required>
+            <div class="campo">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
 
-            <label>Mensagem:</label>
-            <textarea required></textarea>
+            <div class="campo">
+                <label for="mensagem">Mensagem:</label>
+                <textarea id="mensagem" name="mensagem" required></textarea>
+            </div>
 
             <button type="submit">Enviar</button>
         </form>
     </div>
 
-    <!-- IMAGEM -->
     <div class="imagem">
-        <img src="../img/lojaqb.png" alt="Quebrada Burguer">
+        <img src="../img/lojaqb.jpg" alt="Foto da loja Quebrada Burguer">
     </div>
 
 </section>
 
-<!-- FOOTER -->
 <footer class="footer" id="footer1">
+    <div class="footer_container">
 
-        <div class="footer_container">
-    
-            <div class="footer_logo">
-                <h2>QUEBRADA BURGUER</h2>
-                <p>O sabor da quebrada direto pra sua casa 🍔🔥</p>
-            </div>
-    
-            <div class="footer_links">
-                <h3>Menu</h3>
-                <ul>
-                    <li><a href="#">Os Brabos</a></li>
-                    <li><a href="#">Combos</a></li>
-                    <li><a href="#">Sobremesas</a></li>
-                </ul>
-            </div>
-    
-            <div>
-                <h3>Contato</h3>
-                <p>📍 São Paulo - SP</p>
-                <p>📞 (11) 94844-8765</p>
-                <p>📧 contato@quebradaburguer.com</p>
-            </div>
-    
-            <div class="footer_social">
-                <h3>Redes</h3>
-                <a href="https://instagram.com" target="_blank" class="icone">
-                    <i class="fa-brands fa-instagram"></i> Instagram
-                    </a><br>
-                    
-                    <a href="https://wa.me/5511948448765" target="_blank" class="icone">
-                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
-                    </a>
-            </div>              
-        </div>    
-        <div class="footer_bottom">
-            <p>© 2026 Quebrada Burguer - Todos os direitos reservados</p>
-        </div>          
-    </footer>
+        <div class="footer_logo">
+            <h2>QUEBRADA BURGUER</h2>
+            <p>O sabor da quebrada direto pra sua casa 🍔🔥</p>
+        </div>
+
+        <div class="footer_links">
+            <h3>Menu</h3>
+            <ul>
+                <li><a href="../index.html#lanches">Os Brabos</a></li>
+                <li><a href="../index.html#lanches">Combos</a></li>
+                <li><a href="../index.html#sobremesas">Sobremesas</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Contato</h3>
+            <p>📍 São Paulo - SP</p>
+            <p>📞 (11) 94844-8765</p>
+            <p>📧 contato@quebradaburguer.com</p>
+        </div>
+
+        <div class="footer_social">
+            <h3>Redes</h3>
+            <a href="https://instagram.com" target="_blank" class="icone">
+                <i class="fa-brands fa-instagram"></i> Instagram
+            </a><br>
+            <a href="https://wa.me/5511948448765" target="_blank" class="icone">
+                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            </a>
+        </div>
+    </div>
+    <div class="footer_bottom">
+        <p>© 2026 Quebrada Burguer - Todos os direitos reservados</p>
+    </div>
+</footer>
 
 </body>
 </html>

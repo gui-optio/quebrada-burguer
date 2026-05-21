@@ -1,62 +1,58 @@
-<html>
+<!DOCTYPE html>
+<html lang="pt-br">
 
 <head>
-    <link href="css/estilo.css" rel="stylesheet">
-    <title>Quebrada Burguer</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script type="text/JavaScript">
-        alert('Bem Vindo');
-        function abrirDetalhes(nome,img,desc){
-            url=`pop.produtos.html  ?produto=${encodeURIComponent(nome)}&imagem=${encodeURIComponent(img)}&   descricao=${encodeURIComponent(desc)}`         
-            window.open(url, "_blank", "width=800,height=700")
-        }
-    </script>
+    <title>Quebrada Burguer - O sabor que representa a nossa história</title>
+    <link href="css/estilo.css" rel="stylesheet">
+    <link href="css/componentes.css" rel="stylesheet">
+    <link href="img/iconeqb3.png" rel="icon" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="js/script.js" defer></script>
 </head>
-<link href="css/estilo.css" rel="stylesheet" />
-<link href="img/iconeqb3.png" rel="icon" type="image/x-con" />
 
 <body>
     <header>
         <div class="divHeader">
-            <img src="img/logoqb.png" class="logo" />
+            <img src="img/logoqb.png" class="logo" alt="Logo Quebrada Burguer" />
+            <button class="menu-toggle" aria-label="Abrir menu" onclick="alternarMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
             <nav>
                 <ul>
                     <li><a href="#sobreNos">Home</a></li>
-                    <li><a href="#lanches">Lanches</a></li>               
+                    <li><a href="#lanches">Lanches</a></li>
                     <li><a href="./Telas/contato.html">Fale Conosco</a></li>
                 </ul>
             </nav>
+            <button class="carrinho-icone" aria-label="Abrir carrinho" onclick="abrirCarrinho()">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="carrinho-contador">0</span>
+            </button>
         </div>
     </header>
 
-    <img src="img/bannerqb3.jpg" class="banner">
+    <img src="img/bannerqb3.jpg" class="banner" alt="Banner Quebrada Burguer">
 
     <main id="sobreNos">
-        <h2  class="titulos titulo_sobre_nos">Sobre nós</h2>
-        <section class="sobre_nos">
-            <p class="dataAtual"><script>
-                data = new Date
-                diaSemana = new Array('Domingo','Segunda-Feira','Terça-Feira','Quarta-Feira','Quinta-Feira','Sexta-Feira','Sábado')
-                mes = new Array('Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro')
-                document.write(diaSemana[data.getDay()] + ', ' + data.getDate() + ' de ' + mes[data.getMonth()] + ' de ' + data.getFullYear())
-            </script></p> 
-            <img src="img/logoqb.png" class="img_sobre_nos" />
-            <p>
-                A Quebrada Burguer nasceu da paixão por hambúrguer artesanal e do orgulho das nossas raízes.<br><br>
-                Somos mais do que uma hamburgueria — somos um negócio criado para valorizar a comunidade, fortalecer a
-                cultura urbana e oferecer qualidade de verdade para quem vive e representa a quebrada todos os dias.
-                Acreditamos que comida boa une pessoas. Por isso, cada hambúrguer é preparado com ingredientes
-                selecionados, carne suculenta na chapa e aquele sabor marcante que transforma qualquer momento em
-                experiência.
-                Nosso propósito vai além do lanche: queremos mostrar que da quebrada também nasce empreendedorismo,
-                criatividade e excelência. Aqui tem respeito, tem atitude e tem muito sabor.
-                Mais do que vender hambúrguer, a gente entrega identidade, orgulho e conexão com a nossa comunidade.
-                Quebrada Burguer – O sabor que representa a nossa história.
-            </p>
-            <br>
+        <h2 class="titulos titulo_sobre_nos">Sobre nós</h2>
+        <section class="sobre_nos fade-in">
+            <p class="dataAtual"></p>
+            <div class="sobre_conteudo">
+                <img src="img/logoqb.png" class="img_sobre_nos" alt="Logo Quebrada Burguer" />
+                <div class="sobre_texto">
+                    <p>A Quebrada Burguer nasceu da paixão por hambúrguer artesanal e do orgulho das nossas raízes.</p>
+                    <p>Somos mais do que uma hamburgueria — somos um negócio criado para valorizar a comunidade, fortalecer a cultura urbana e oferecer qualidade de verdade para quem vive e representa a quebrada todos os dias.</p>
+                    <p>Acreditamos que comida boa une pessoas. Por isso, cada hambúrguer é preparado com ingredientes selecionados, carne suculenta na chapa e aquele sabor marcante que transforma qualquer momento em experiência.</p>
+                    <p>Nosso propósito vai além do lanche: queremos mostrar que da quebrada também nasce empreendedorismo, criatividade e excelência. Aqui tem respeito, tem atitude e tem muito sabor.</p>
+                    <p>Mais do que vender hambúrguer, a gente entrega identidade, orgulho e conexão com a nossa comunidade.</p>
+                    <p><strong>Quebrada Burguer – O sabor que representa a nossa história.</strong></p>
+                </div>
+            </div>
         </section>
-        <section class="mapa">
+
+        <section class="mapa fade-in">
             <h2 class="titulos titulo_sobre_nos">Nosso estabelecimento</h2>
             <p>Veja abaixo onde nos encontrar!</p>
             <iframe
@@ -64,160 +60,175 @@
                 width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"></iframe>
         </section>
- 
-        <section>
-            <h2 class="titulos titulo_sobre_nos">Os Brabos</h2>            
-            <!-- CATEGORIA -->
-            <section id="produtos" class="nossos_produtos">                   
-                <script>
-                    descricao="Hambúrguer artesanal suculento na chapa"
-                </script>
-                <div class="produto" onClick="abrirDetalhes('Brabo da Quebrada', 'img/braboqb.png', 'descricao' )">
-                    <img src="img/braboqb.png">
+
+        <section id="lanches">
+            <h2 class="titulos titulo_sobre_nos">Os Brabos</h2>
+            <section class="nossos_produtos">
+                <div class="produto fade-in" onClick="abrirDetalhes('Brabo da Quebrada', 'img/braboqb.jpg', 'O clássico da casa e orgulho da quebrada. Hambúrguer artesanal suculento na chapa, coberto com cheddar cremoso, bacon crocante e molho especial da casa, tudo no pão brioche levemente tostado.')">
+                    <img src="img/braboqb.jpg" alt="Brabo da Quebrada" loading="lazy">
                     <h3>Brabo da Quebrada</h3>
                     <p>O clássico da casa e orgulho da quebrada. Hambúrguer artesanal suculento na chapa, coberto com
                         cheddar cremoso, bacon crocante e molho especial da casa, tudo no pão brioche levemente tostado.
                         Um lanche pesado de sabor, feito pra quem chega com fome de verdade.</p>
                     <span class="preco">R$ 32,90 </span>
-                    <button class="botao_pedir">Pedir Agora</button>
+                    <button class="botao_pedir" onclick="event.stopPropagation(); adicionarAoCarrinho('Brabo da Quebrada', 32.90, 'img/braboqb.jpg')">Pedir Agora</button>
                 </div>
 
-
-                <div class="produto">
-                    <img src="img/monstromorro.png">
+                <div class="produto fade-in" onClick="abrirDetalhes('Monstro do Morro', 'img/monstromorro.jpg', 'Dois hambúrgueres artesanais na chapa, cheddar derretido, bacon crocante e onion rings douradas, finalizados com molho barbecue no pão brioche tostado.')">
+                    <img src="img/monstromorro.jpg" alt="Monstro do Morro" loading="lazy">
                     <h3>Monstro do Morro</h3>
                     <p>Pra quem encara desafio. Dois hambúrgueres artesanais na chapa, cheddar derretido, bacon crocante
                         e onion rings douradas, finalizados com molho barbecue no pão brioche tostado. Grande, bruto e
                         cheio de atitude — só os fortes encaram o Monstro do Morro.</p>
                     <span class="preco">R$ 35,90</span>
-                    <button class="botao_pedir">Pedir Agora</button>
+                    <button class="botao_pedir" onclick="event.stopPropagation(); adicionarAoCarrinho('Monstro do Morro', 35.90, 'img/monstromorro.jpg')">Pedir Agora</button>
                 </div>
 
-                <div class="produto">
-                    <img src="img/saladaqb.png">
+                <div class="produto fade-in" onClick="abrirDetalhes('Salada da Quebrada', 'img/saladaqb.jpg', 'Hambúrguer artesanal na chapa com queijo derretido, alface crocante, tomate fresco e cebola roxa, finalizado com o molho especial da casa no pão brioche.')">
+                    <img src="img/saladaqb.jpg" alt="Salada da Quebrada" loading="lazy">
                     <h3>Salada da Quebrada</h3>
                     <p>O equilíbrio perfeito entre sabor e leveza. Hambúrguer artesanal na chapa com queijo derretido,
                         alface crocante, tomate fresco e cebola roxa, finalizado com o molho especial da casa no pão
                         brioche. Um clássico com o tempero da quebrada.</p>
                     <span class="preco">R$ 29,90</span>
-                    <button class="botao_pedir">Pedir Agora</button>
+                    <button class="botao_pedir" onclick="event.stopPropagation(); adicionarAoCarrinho('Salada da Quebrada', 29.90, 'img/saladaqb.jpg')">Pedir Agora</button>
                 </div>
             </section>
         </section>
 
-        <!-- CATEGORIA -->
         <section>
             <h2 class="titulos titulo_sobre_nos">Combos</h2>
-
             <section class="nossos_produtos">
-                <div class="produto">
-                    <img src="img/comboqb.png">
+                <div class="produto fade-in" onClick="abrirDetalhes('Combo Brabo', 'img/comboqb.jpg', 'O combo mais pesado da casa, perfeito pra quem chega com fome de verdade.')">
+                    <img src="img/comboqb.jpg" alt="Combo Brabo" loading="lazy">
                     <h3>Combo Brabo</h3>
                     <p>O combo mais pesado da casa, perfeito pra quem chega com fome de verdade.</p>
                     <span class="preco">R$ 42,90</span>
-                    <button class="botao_pedir">Pedir Agora</button>
+                    <button class="botao_pedir" onclick="event.stopPropagation(); adicionarAoCarrinho('Combo Brabo', 42.90, 'img/comboqb.jpg')">Pedir Agora</button>
                 </div>
 
-                <div class="produto">
-                    <img src="img/combomonstro.png">
+                <div class="produto fade-in" onClick="abrirDetalhes('Combo Monstro', 'img/combomonstro.jpg', 'O desafio da quebrada: lanche gigante com batata carregada de cheddar e bacon.')">
+                    <img src="img/combomonstro.jpg" alt="Combo Monstro" loading="lazy">
                     <h3>Combo Monstro</h3>
                     <p>O desafio da quebrada: lanche gigante com batata carregada de cheddar e bacon.</p>
                     <span class="preco">R$ 45,90</span>
-                    <button class="botao_pedir">Pedir Agora</button>
+                    <button class="botao_pedir" onclick="event.stopPropagation(); adicionarAoCarrinho('Combo Monstro', 45.90, 'img/combomonstro.jpg')">Pedir Agora</button>
                 </div>
 
-                <div class="produto">
-                    <img src="img/combosalada.png">
+                <div class="produto fade-in" onClick="abrirDetalhes('Combo Salada da Quebrada', 'img/combosalada.jpg', 'Acompanha batata frita dourada e refrigerante gelado pra completar o corre.')">
+                    <img src="img/combosalada.jpg" alt="Combo Salada da Quebrada" loading="lazy">
                     <h3>Combo Salada da Quebrada</h3>
                     <p>Acompanha batata frita dourada e refrigerante gelado pra completar o corre. Simples, saboroso e pesado no sabor.</p>
                     <span class="preco">R$ 39,90</span>
-                    <button class="botao_pedir">Pedir Agora</button>
+                    <button class="botao_pedir" onclick="event.stopPropagation(); adicionarAoCarrinho('Combo Salada da Quebrada', 39.90, 'img/combosalada.jpg')">Pedir Agora</button>
                 </div>
-
-            </section>              
+            </section>
         </section>
 
-        <!-- CATEGORIA -->
-        <section id="lanches">
+        <section id="sobremesas">
             <h2 class="titulos titulo_sobre_nos">Sobremesas</h2>
-
             <section class="nossos_produtos">
-                <div class="produto">
-                    <img src="img/milkqb.png">
+                <div class="produto fade-in" onClick="abrirDetalhes('Milk Shake da Quebrada', 'img/milkqb.jpg', 'Milk shake cremoso com sorvete, calda de chocolate e chantilly.')">
+                    <img src="img/milkqb.jpg" alt="Milk Shake da Quebrada" loading="lazy">
                     <h3>Milk Shake da Quebrada</h3>
                     <p>Milk shake cremoso com sorvete, calda de chocolate e chantilly.</p>
                     <span class="preco">R$ 18,90</span>
-                    <button class="botao_pedir">Pedir Agora</button>
+                    <button class="botao_pedir" onclick="event.stopPropagation(); adicionarAoCarrinho('Milk Shake da Quebrada', 18.90, 'img/milkqb.jpg')">Pedir Agora</button>
                 </div>
 
-                <div class="produto">
-                    <img src="img/brownie.png">
+                <div class="produto fade-in" onClick="abrirDetalhes('Brownie do Morro', 'img/brownie.jpg', 'Brownie quentinho de chocolate servido com calda especial.')">
+                    <img src="img/brownie.jpg" alt="Brownie do Morro" loading="lazy">
                     <h3>Brownie do Morro</h3>
                     <p>Brownie quentinho de chocolate servido com calda especial.</p>
                     <span class="preco">R$ 22,90</span>
-                    <button class="botao_pedir">Pedir Agora</button>
+                    <button class="botao_pedir" onclick="event.stopPropagation(); adicionarAoCarrinho('Brownie do Morro', 22.90, 'img/brownie.jpg')">Pedir Agora</button>
                 </div>
 
-                <div class="produto">
-                    <img src="img/cookie.png">
+                <div class="produto fade-in" onClick="abrirDetalhes('Cookie Explosão', 'img/cookie.jpg', 'Cookie gigante crocante por fora e recheado com chocolate derretido.')">
+                    <img src="img/cookie.jpg" alt="Cookie Explosão" loading="lazy">
                     <h3>Cookie Explosão</h3>
                     <p>Cookie gigante crocante por fora e recheado com chocolate derretido.</p>
                     <span class="preco">R$ 15,90</span>
-                    <button class="botao_pedir">Pedir Agora</button>
+                    <button class="botao_pedir" onclick="event.stopPropagation(); adicionarAoCarrinho('Cookie Explosão', 15.90, 'img/cookie.jpg')">Pedir Agora</button>
                 </div>
-            </section>     
-             
+            </section>
+
             <section class="video">
-                <div >
+                <div>
                     <iframe width="560" height="315" src="https://www.youtube.com/embed/X0BiEasqyBc?si=RsGta8doYVSQ2Hjp" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </div> 
-            </section>        
+                </div>
+            </section>
         </section>
     </main>
-    <footer class="footer" id="footer1">
 
+    <footer class="footer" id="footer1">
         <div class="footer_container">
-    
             <div class="footer_logo">
                 <h2>QUEBRADA BURGUER</h2>
                 <p>O sabor da quebrada direto pra sua casa 🍔🔥</p>
             </div>
-    
+
             <div class="footer_links">
                 <h3>Menu</h3>
                 <ul>
-                    <li><a href="#">Os Brabos</a></li>
-                    <li><a href="#">Combos</a></li>
-                    <li><a href="#">Sobremesas</a></li>
+                    <li><a href="#lanches">Os Brabos</a></li>
+                    <li><a href="#lanches">Combos</a></li>
+                    <li><a href="#sobremesas">Sobremesas</a></li>
                 </ul>
             </div>
-    
+
             <div>
                 <h3>Contato</h3>
                 <p>📍 São Paulo - SP</p>
                 <p>📞 (11) 94844-8765</p>
                 <p>📧 contato@quebradaburguer.com</p>
             </div>
-    
+
             <div class="footer_social">
                 <h3>Redes</h3>
                 <a href="https://instagram.com" target="_blank" class="icone">
                     <i class="fa-brands fa-instagram"></i> Instagram
-                    </a><br>
-                    
-                    <a href="https://wa.me/5511948448765" target="_blank" class="icone">
+                </a><br>
+                <a href="https://wa.me/5511948448765" target="_blank" class="icone">
                     <i class="fa-brands fa-whatsapp"></i> WhatsApp
-                    </a>
-            </div>              
-        </div>    
+                </a>
+            </div>
+        </div>
         <div class="footer_bottom">
             <p>© 2026 Quebrada Burguer - Todos os direitos reservados</p>
-        </div>          
+        </div>
     </footer>
-    <a href="https://wa.me/5511948448765?text=Olá%20quero%20fazer%20um%20pedido!" 
-   class="whatsapp-float" 
-   target="_blank">
-   <i class="fa-brands fa-whatsapp"></i>
-</a>
+
+    <div class="carrinho-overlay"></div>
+    <aside class="carrinho-painel" aria-label="Carrinho de compras">
+        <div class="carrinho-cabecalho">
+            <h2>Seu Pedido</h2>
+            <button class="carrinho-fechar" aria-label="Fechar carrinho" onclick="fecharCarrinho()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="carrinho-itens"></div>
+        <div class="carrinho-rodape">
+            <div class="carrinho-total">
+                <span>Total:</span>
+                <span class="carrinho-total-valor">R$ 0,00</span>
+            </div>
+            <button class="carrinho-finalizar" onclick="finalizarPedidoWhatsApp()">
+                <i class="fa-brands fa-whatsapp"></i>Finalizar pelo WhatsApp
+            </button>
+            <button class="carrinho-limpar" onclick="limparCarrinho()">Limpar carrinho</button>
+        </div>
+    </aside>
+
+    <button class="voltar-topo" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <a href="https://wa.me/5511948448765?text=Olá%20quero%20fazer%20um%20pedido!"
+        class="whatsapp-float"
+        target="_blank"
+        aria-label="Fale conosco pelo WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
 </body>
 </html>

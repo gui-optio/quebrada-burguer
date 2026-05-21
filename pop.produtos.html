@@ -1,24 +1,85 @@
-<html>
-    <head>      
-    <title>Quebrada Burguer</title>
-    <link href="../img/iconeqb3.png" rel="icon" type="image/x-con" />
-    </head>
-    <body>
-        <div>
-            <h1 id="nome-produto"></h1>
-            <img id="img-produto" src=" ">
-            <p id="desc-produto"></p>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Produto - Quebrada Burguer</title>
+    <link href="img/iconeqb3.png" rel="icon" type="image/png">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0d0d0d;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .popup {
+            background-color: #1a1a1a;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(255, 60, 0, 0.3);
+        }
+        .popup h1 {
+            color: #ff3c00;
+            margin-top: 0;
+        }
+        .popup img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .popup p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+        .popup button {
+            background-color: #ff3c00;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .popup button:hover {
+            background-color: #cc3000;
+        }
+    </style>
+</head>
+<body>
+    <div class="popup">
+        <h1 id="nome-produto"></h1>
+        <img id="img-produto" alt="">
+        <p id="desc-produto"></p>
+        <button onclick="window.close()">Fechar</button>
+    </div>
 
-            <script>
-                function capturaDados(dado){
-                    urlParams = new URLSearchParams(window.location.search)
-                    return urlParams.get(dado);
-                }
+    <script>
+        function capturaDados(dado) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(dado);
+        }
 
-                document.getElementById("nome-produto").textContent = capturaDados("produto");
-                document.getElementById("img-produto").src = capturaDados("imagem");
-                document.getElementById("desc-produto").textContent = capturaDados("descricao");
-            </script>
-        </div>
-    </body>
+        const nome = capturaDados("produto");
+        const img = capturaDados("imagem");
+        const desc = capturaDados("descricao");
+
+        document.getElementById("nome-produto").textContent = nome || "Produto";
+        document.getElementById("img-produto").src = img || "";
+        document.getElementById("img-produto").alt = nome || "Produto";
+        document.getElementById("desc-produto").textContent = desc || "";
+        document.title = (nome || "Produto") + " - Quebrada Burguer";
+    </script>
+</body>
 </html>
